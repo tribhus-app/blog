@@ -29,6 +29,15 @@ para o `backend`, e `docker compose up -d --force-recreate --no-deps frontend ba
 Depois de subir, conferir: `/blog`, um artigo, `/blog/nao-existe` (404), entrar no
 `/blog/admin`, e no dia seguinte se o Analytics voltou a contar visita.
 
+## Capa do artigo volta a ser larga (24/11/2026)
+
+Pedido do William: o quadrado da capa ao lado do título saiu. A capa voltou a ser como antes do
+redesenho: larga no topo (até 64rem, 70vh de altura, 55vh no telefone), sumindo num degradê até o
+fundo da página, com o título por cima do fim dela e o crédito no canto de cima. Isso contraria a
+regra "nenhum véu por cima da foto" (21/10) por decisão dele. Arquivos: `PaginaDoArtigo.tsx`
+(a capa veio antes do cabeçalho) e `35-blog.css` (seção A ABERTURA COM CAPA e telefone).
+Imagem testada: `tribhus_blog-frontend:teste-capa`. Volta: `tribhus_blog-frontend:antes-capa-larga`.
+
 ## Conserto do Dione (31/10/2026, 12:47)
 
 `2026-10-31-conserto-blog.zip`, cópia em `/opt/backups/tribhus-blog-conserto-2026-10-31.zip`.

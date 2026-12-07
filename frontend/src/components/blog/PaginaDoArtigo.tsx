@@ -70,6 +70,22 @@ export function PaginaDoArtigo({ artigo, endereco, bandas = [], proxima, relacio
           quadrado porque a maior parte das capas do blog é capa de disco.
           Sem capa, o título fica sozinho na largura toda. */}
       <div className={`bl-abre${artigo.coverImage ? ' com-capa' : ''}`}>
+        {artigo.coverImage && (
+          <figure className="bl-capa">
+            <span className="bl-capa-foto" style={{ viewTransitionName: capaQueVoa(artigo.slug) }}>
+              {/* A foto que o Google mede (LCP): carrega primeiro, sem lazy. */}
+              <img src={artigo.coverImage} alt="" fetchPriority="high" decoding="async" width={1200} height={1200} />
+            </span>
+            {artigo.imageCredit && (
+              <figcaption>
+                Foto: {artigo.imageCreditUrl
+                  ? <a href={artigo.imageCreditUrl} target="_blank" rel="noopener">{artigo.imageCredit}</a>
+                  : artigo.imageCredit}
+              </figcaption>
+            )}
+          </figure>
+        )}
+
         <header className="bl-topo">
           <nav className="bl-migalha" aria-label="Você está em">
             <ol>
@@ -99,21 +115,6 @@ export function PaginaDoArtigo({ artigo, endereco, bandas = [], proxima, relacio
           </p>
         </header>
 
-        {artigo.coverImage && (
-          <figure className="bl-capa">
-            <span className="bl-capa-foto" style={{ viewTransitionName: capaQueVoa(artigo.slug) }}>
-              {/* A foto que o Google mede (LCP): carrega primeiro, sem lazy. */}
-              <img src={artigo.coverImage} alt="" fetchPriority="high" decoding="async" width={1200} height={1200} />
-            </span>
-            {artigo.imageCredit && (
-              <figcaption>
-                Foto: {artigo.imageCreditUrl
-                  ? <a href={artigo.imageCreditUrl} target="_blank" rel="noopener">{artigo.imageCredit}</a>
-                  : artigo.imageCredit}
-              </figcaption>
-            )}
-          </figure>
-        )}
       </div>
 
       <div className={`bl-grade${temIndice ? ' com-indice' : ''}${bandas.length ? ' com-bandas' : ''}`}>

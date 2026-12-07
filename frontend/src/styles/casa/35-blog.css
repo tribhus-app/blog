@@ -151,25 +151,29 @@
    devagar dentro do quadro com a rolagem, pelo scroll do próprio CSS (o
    mesmo do cartaz da banda): sem listener, e parada onde não houver suporte.
    Embaixo dela não há fio nem camada (30/10): o texto começa no espaço. */
-.bl-abre.com-capa{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,min(34rem,40%));
-  align-items:end;column-gap:var(--bl-vao);row-gap:var(--e-5);
+.bl-abre.com-capa{display:block;}
+/* 24/11/2026, pedido do William: a capa volta a ser como antes do redesenho,
+   larga no topo e sumindo no fundo da página, com o título por cima do fim
+   dela. O quadrado ao lado do título saiu. */
+.bl-capa{position:relative;margin:0 auto;min-width:0;max-width:64rem;}
+.bl-capa-foto{position:relative;display:block;overflow:hidden;height:clamp(22rem,70vh,46rem);border-radius:var(--raio-painel) var(--raio-painel) 0 0;background:var(--cor-superficie);box-shadow:none;}
+.bl-capa-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;}
+.bl-capa-foto::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,var(--cor-asfalto) 0%,rgba(10,10,12,.5) 50%,rgba(10,10,12,0) 100%);
 }
-.bl-abre.com-capa .bl-topo{display:block;padding-bottom:var(--e-2);}
-.bl-abre.com-capa .bl-h1{max-width:16ch;font-size:clamp(2.5rem,1.2rem + 3.9vw,5.4rem);}
-.bl-abre.com-capa .bl-h1.longo{max-width:22ch;font-size:clamp(2.1rem,1.2rem + 2.5vw,3.9rem);}
-.bl-capa{margin:0;min-width:0;}
-.bl-capa-foto{position:relative;display:block;overflow:hidden;aspect-ratio:1;border-radius:var(--raio-painel);background:var(--cor-superficie);}
-.bl-capa-foto img{display:block;width:100%;height:100%;object-fit:cover;}
+.bl-capa-foto::after{content:none;}
+.bl-abre.com-capa .bl-topo{position:relative;z-index:3;margin-top:-8rem;}
 .bl-capa figcaption{
-  margin-top:var(--e-3);text-align:right;
-  font-family:var(--face-painel);font-variation-settings:'wdth' 87.5;font-size:var(--t-micro);color:var(--cor-texto-4);
+  position:absolute;top:var(--e-4);right:var(--e-4);z-index:3;margin:0;
+  padding:.25rem .5rem;border-radius:4px;background:rgba(10,10,12,.8);
+  font-family:var(--face-painel);font-variation-settings:'wdth' 87.5;font-size:var(--t-micro);color:var(--cor-texto-3);
 }
 .bl-capa figcaption a{color:var(--cor-texto-3);text-decoration:underline;text-decoration-color:var(--cor-risco-forte);text-underline-offset:.2em;}
 .bl-capa figcaption a:hover{color:var(--cor-texto);}
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion:no-preference){
-    .bl-capa-foto img,.blc-destaque-foto img{
+    .blc-destaque-foto img{
       animation:bl-desliza-capa linear both;
       animation-timeline:view();animation-range:entry 0% exit 100%;
     }
@@ -657,13 +661,14 @@
   .bl{padding-bottom:var(--e-7);}
   /* a capa vem primeiro e encosta nas bordas da tela, como o cartaz da
      banda no telefone; o título vem embaixo dela */
-  .bl-abre.com-capa{grid-template-columns:minmax(0,1fr);row-gap:var(--e-6);}
-  .bl-abre.com-capa .bl-capa{order:-1;margin-inline:calc(-1 * var(--grade-margem));margin-top:calc(-1 * var(--e-4));}
+  .bl-abre.com-capa .bl-capa{margin-inline:calc(-1 * var(--grade-margem));margin-top:calc(-1 * var(--e-4));}
+  .bl-capa-foto{height:clamp(18rem,55vh,28rem);}
+  .bl-abre.com-capa .bl-topo{margin-top:-5rem;}
   /* encostada nas bordas, a capa assentando (3% maior por um segundo) passava
      da tela e abria rolagem para o lado: a figura recorta */
   .bl-capa{overflow:clip;}
-  .bl-capa-foto{border-radius:var(--raio-rua);}
-  .bl-capa figcaption{padding-inline:var(--grade-margem);}
+  .bl-capa-foto{border-radius:0;}
+  .bl-capa figcaption{right:var(--grade-margem);}
   .bl-fig,.bl-video{margin-inline:calc(-1 * var(--grade-margem));}
   .bl-foto,.bl-video{border-radius:var(--raio-rua);}
   .bl-fig figcaption{padding-inline:var(--grade-margem);}
